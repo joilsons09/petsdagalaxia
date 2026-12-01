@@ -1,0 +1,779 @@
+<title>Pets da Galáxia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Estética animal em Presidente Vargas, Caxias do Sul. Banho, tosa e Pacote Mensal. Aqui seu pet é o nosso astro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+  /* Layout: hero is a canvas night sky with the story on the right and the pitch on the left;
+     below it a notice band, services, a swipeable photo reel, reviews and a visit card. */
+  :root {
+    color-scheme: dark;
+    --space-0: #07061a;
+    --space-1: #110c33;
+    --space-2: #1d1450;
+    --violet: #8a5cff;
+    --magenta: #ff4fb6;
+    --ice: #7fdcff;
+    --star: #ffe9a8;
+    --text: #f3eeff;
+    --text-dim: #b9aee0;
+    --line: rgba(190, 170, 255, .2);
+    --f-display: "Fredoka", ui-rounded, "Nunito", system-ui, sans-serif;
+    --f-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--space-0);
+    color: var(--text);
+    font-family: var(--f-body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+    background: var(--space-0); z-index: 30;
+  }
+  h1, h2, h3 { font-family: var(--f-display); font-weight: 600; line-height: 1.1; margin: 0; text-wrap: balance; }
+  p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; border-radius: 6px; }
+  .wrap {
+    max-width: 1160px; margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .eyebrow {
+    font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ice);
+  }
+
+  /* header */
+  .top {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    background: rgba(7, 6, 26, .86); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; gap: 1.25rem; padding-block: .6rem; }
+  .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; min-width: 0; }
+  .brand img { width: 44px; height: 44px; border-radius: 50%; display: block; flex: none; }
+  .brand span { font-family: var(--f-display); font-weight: 600; font-size: 1.2rem; white-space: nowrap; }
+  .nav { display: flex; gap: 1.4rem; margin-left: auto; }
+  .nav a { text-decoration: none; font-weight: 700; color: var(--text-dim); padding: .3rem 0; }
+  .nav a:hover { color: var(--text); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    font-family: var(--f-display); font-weight: 600; font-size: 1.05rem; text-decoration: none;
+    padding: .8rem 1.4rem; border-radius: 999px; border: 2px solid transparent; cursor: pointer;
+    transition: transform .15s ease, background .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-pri { background: var(--magenta); color: #1d0630; }
+  .btn-pri:hover { background: #ff72c6; }
+  .btn-ghost { border-color: var(--line); color: var(--text); background: rgba(255, 255, 255, .04); }
+  .btn-ghost:hover { border-color: var(--violet); }
+  .top .btn { padding: .55rem 1.1rem; font-size: .98rem; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; isolation: isolate; background: var(--space-0); }
+  #sky { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -2; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(7, 6, 26, .78) 0%, rgba(7, 6, 26, .35) 42%, rgba(7, 6, 26, 0) 62%);
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 1rem;
+    align-items: center; padding-block: 3.5rem 3rem;
+  }
+  .hero-copy { display: flex; flex-direction: column; gap: 1.25rem; align-items: flex-start; min-width: 0; }
+  .hero h1 { font-size: clamp(2.5rem, 6.2vw, 4.6rem); font-weight: 700; }
+  .hero h1 em { font-style: normal; color: var(--magenta); }
+  .hero-copy > p { max-width: 34rem; font-size: 1.15rem; color: #dcd3f7; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+  .chips li {
+    font-size: .92rem; font-weight: 700; padding: .35rem .8rem; border-radius: 999px;
+    background: rgba(255, 255, 255, .07); border: 1px solid var(--line);
+  }
+  .chips b { color: var(--star); }
+  #stage { position: relative; min-height: 460px; min-width: 0; }
+  .story { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: .5rem; }
+  .story-row { display: flex; align-items: center; gap: .6rem; }
+  .caption {
+    flex: 1; min-width: 0; font-size: .95rem; color: #e6defc; padding: .5rem .85rem; border-radius: 12px;
+    background: rgba(7, 6, 26, .62); border: 1px solid var(--line);
+  }
+  .caption.in { animation: capin .5s ease both; }
+  @keyframes capin { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .play {
+    flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line);
+    background: rgba(7, 6, 26, .62); color: var(--text); cursor: pointer; display: grid; place-items: center;
+  }
+  .play:hover { border-color: var(--violet); }
+  .play svg { width: 16px; height: 16px; fill: currentColor; }
+  .play .i-play { display: none; }
+  .play[data-state="paused"] .i-play { display: block; }
+  .play[data-state="paused"] .i-pause { display: none; }
+  .progress { height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+  .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--violet), var(--magenta)); transform-origin: left; transform: scaleX(0); }
+
+  /* year-end notice */
+  .notice { background: linear-gradient(100deg, #5b0f2e, #8e1740 55%, #5b0f2e); border-block: 1px solid rgba(255, 140, 170, .35); }
+  .notice .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: center; padding-block: 1.4rem; }
+  .notice h2 { font-size: 1.5rem; }
+  .notice .tag-red {
+    font-family: var(--f-display); font-weight: 600; font-size: .95rem; background: #fff1f4; color: #7a1034;
+    padding: .45rem .9rem; border-radius: 999px; white-space: nowrap;
+  }
+  .dates { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin-top: .55rem; color: #ffdbe5; font-size: 1rem; }
+  .dates b { color: #fff; }
+
+  /* sections */
+  section { padding-block: 4.5rem; }
+  .head { display: flex; flex-direction: column; gap: .7rem; max-width: 40rem; margin-bottom: 2.2rem; }
+  .head h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+  .head p { color: var(--text-dim); }
+
+  .services { background: linear-gradient(180deg, var(--space-0), var(--space-1)); }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; }
+  .tile {
+    position: relative; padding: 1.6rem 1.4rem 1.5rem; border-radius: 22px; min-width: 0;
+    background: rgba(255, 255, 255, .04); border: 1px solid var(--line);
+    display: flex; flex-direction: column; gap: .7rem;
+  }
+  .tile .ico { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; }
+  .tile .ico svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tile h3 { font-size: 1.35rem; }
+  .tile p { color: var(--text-dim); font-size: 1rem; }
+  .t1 .ico { background: rgba(127, 220, 255, .14); color: var(--ice); }
+  .t2 .ico { background: rgba(255, 79, 182, .15); color: var(--magenta); }
+  .t3 .ico { background: rgba(255, 233, 168, .14); color: var(--star); }
+  .t4 { background: linear-gradient(160deg, rgba(138, 92, 255, .32), rgba(255, 79, 182, .16)); border-color: rgba(168, 130, 255, .5); }
+  .t4 .ico { background: rgba(255, 255, 255, .14); color: #fff; }
+  .t4 p { color: #e4dbfb; }
+
+  .gallery { background: var(--space-1); }
+  .gal-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .gal-top .head { margin-bottom: 1.6rem; }
+  .arrows { display: flex; gap: .5rem; margin-bottom: 1.6rem; }
+  .arrows button {
+    width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255, 255, 255, .05);
+    color: var(--text); cursor: pointer; display: grid; place-items: center;
+  }
+  .arrows button:hover { border-color: var(--violet); background: rgba(138, 92, 255, .2); }
+  .arrows svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .reel {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-block: 6px 14px;
+    scrollbar-width: thin; scrollbar-color: var(--violet) transparent; min-width: 0;
+  }
+  .reel figure { flex: 0 0 min(250px, 72vw); scroll-snap-align: start; margin: 0; position: relative; }
+  .reel img { width: 100%; aspect-ratio: 5 / 8; object-fit: cover; display: block; border-radius: 20px; border: 1px solid var(--line); background: var(--space-2); }
+  .reel .tag {
+    position: absolute; left: 10px; bottom: 10px; font-size: .78rem; font-weight: 800; padding: .25rem .65rem;
+    border-radius: 999px; background: rgba(7, 6, 26, .78); color: var(--star); border: 1px solid rgba(255, 233, 168, .4);
+  }
+  .gal-note { margin-top: .8rem; color: var(--text-dim); font-size: .98rem; }
+
+  .reviews { background: var(--space-0); }
+  .rev-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 2rem; align-items: start; }
+  .score { display: flex; flex-direction: column; gap: .4rem; padding: 1.6rem; border-radius: 24px; background: linear-gradient(160deg, rgba(138, 92, 255, .3), rgba(29, 20, 80, .6)); border: 1px solid rgba(168, 130, 255, .45); }
+  .score strong { font-family: var(--f-display); font-size: 4.6rem; line-height: 1; font-weight: 700; }
+  .stars { color: var(--star); font-size: 1.5rem; letter-spacing: .12em; }
+  .score span { color: var(--text-dim); font-size: .95rem; }
+  .quotes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  blockquote { margin: 0; padding: 1.3rem 1.3rem 1.1rem; border-radius: 20px; background: rgba(255, 255, 255, .045); border: 1px solid var(--line); display: flex; flex-direction: column; gap: .8rem; min-width: 0; }
+  blockquote.big { grid-column: 1 / -1; }
+  blockquote p { font-size: 1.08rem; }
+  blockquote.big p { font-size: 1.25rem; font-family: var(--f-display); font-weight: 500; line-height: 1.35; }
+  blockquote footer { font-size: .9rem; color: var(--text-dim); }
+  blockquote footer b { color: var(--text); }
+
+  .visit { background: linear-gradient(180deg, var(--space-0), var(--space-2)); }
+  .visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
+  .card { padding: 2rem; border-radius: 26px; background: rgba(255, 255, 255, .05); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 1.1rem; min-width: 0; }
+  .card dl { margin: 0; display: grid; gap: .9rem; }
+  .card dt { font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ice); }
+  .card dd { margin: .1rem 0 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+  .copy-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+  .copy-row button { font: inherit; font-size: .85rem; font-weight: 700; padding: .25rem .7rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--text-dim); cursor: pointer; }
+  .copy-row button:hover { color: var(--text); border-color: var(--violet); }
+  .visit .pitch { display: flex; flex-direction: column; gap: 1.2rem; align-items: flex-start; }
+  .visit .pitch h2 { font-size: clamp(1.9rem, 4vw, 2.8rem); }
+  .visit .pitch p { color: var(--text-dim); max-width: 30rem; }
+
+  footer.site { border-top: 1px solid var(--line); padding-block: 1.6rem calc(1.6rem + env(safe-area-inset-bottom, 0px)); color: var(--text-dim); font-size: .92rem; background: var(--space-2); }
+  footer.site .wrap { display: flex; justify-content: space-between; gap: .6rem 1.5rem; flex-wrap: wrap; }
+
+  @media (max-width: 860px) {
+    .nav { display: none; }
+    .top .btn { margin-left: auto; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 2.5rem 2rem; }
+    .hero::after { background: linear-gradient(180deg, rgba(7, 6, 26, .72) 0%, rgba(7, 6, 26, .35) 45%, rgba(7, 6, 26, 0) 70%); }
+    #stage { min-height: 400px; }
+    .notice .wrap { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+    .notice .tag-red { justify-self: start; }
+    .rev-grid, .visit-grid { grid-template-columns: minmax(0, 1fr); }
+    section { padding-block: 3.2rem; }
+  }
+  @media (max-width: 560px) {
+    .quotes { grid-template-columns: minmax(0, 1fr); }
+    .brand span { font-size: 1.05rem; }
+    .top .btn { padding: .5rem .9rem; font-size: .92rem; }
+    .card { padding: 1.4rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .caption.in { animation: none; }
+    .btn:hover { transform: none; }
+  }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Pets da Galáxia, início">
+      <img src="img/logo.jpg" width="44" height="44" alt="Logotipo Pets da Galáxia">
+      <span>Pets da Galáxia</span>
+    </a>
+    <nav class="nav" aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#visite">Visite</a>
+    </nav>
+    <a class="btn btn-pri" href="https://wa.me/5554996188069?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20o%20meu%20pet." target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" id="hero" style="padding:0">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Estética animal · Presidente Vargas, Caxias do Sul</span>
+          <h1>Aqui seu pet é o nosso <em>astro.</em></h1>
+          <p>Banho e tosa com carinho, capricho e muito cheirinho. Peça o Pacote Mensal e tenha mais benefícios.</p>
+          <div class="cta-row">
+            <a class="btn btn-pri" href="https://wa.me/5554996188069?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20o%20meu%20pet." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+            <a class="btn btn-ghost" href="#galeria">Ver os pets</a>
+          </div>
+          <ul class="chips">
+            <li><b>★ 5,0</b> no Google · 11 avaliações</li>
+            <li>Banho · Tosa · Pacote Mensal</li>
+          </ul>
+        </div>
+        <div id="stage">
+          <div class="story">
+            <div class="story-row">
+              <p class="caption" id="caption" aria-live="off"></p>
+              <button class="play" id="playbtn" type="button" data-state="playing" aria-label="Pausar animação">
+                <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+                <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+              </button>
+            </div>
+            <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="notice" aria-label="Aviso de fim de ano">
+    <div class="wrap">
+      <span class="tag-red">Aviso de fim de ano</span>
+      <div>
+        <h2>Dezembro está chegando, pessoAU!</h2>
+        <div class="dates">
+          <span>Atendemos até <b>24/12, pela manhã</b></span>
+          <span>Recesso até <b>03/01</b>, voltamos em <b>04/01</b></span>
+          <span>Tosas só até <b>21/12</b>. Depois, apenas banhos.</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <section class="services" id="servicos">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Serviços</span>
+        <h2>Missão: deixar seu pet limpo, feliz e estiloso</h2>
+        <p>Atendimento feito por um casal que trata cada bichinho como astro da própria viagem.</p>
+      </div>
+      <div class="tiles">
+        <article class="tile t1">
+          <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17h22v2a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8z"/><path d="M9 17v-4a3 3 0 0 1 6 0"/><circle cx="21" cy="10" r="2"/><circle cx="25" cy="6" r="1.2"/></svg></div>
+          <h3>Banho</h3>
+          <p>Banho com carinho e capricho. Os cachorros saem cheirosos, como contam nossos clientes.</p>
+        </article>
+        <article class="tile t2">
+          <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="9" r="4"/><circle cx="8" cy="23" r="4"/><path d="M11.5 11 27 24M11.5 21 27 8"/></svg></div>
+          <h3>Tosa</h3>
+          <p>Tosa no estilo do seu pet, feita com delicadeza. Em dezembro, as tosas vão até o dia 21.</p>
+        </article>
+        <article class="tile t3">
+          <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 15 6 9v12zM16 15l10-6v12z"/><circle cx="16" cy="15" r="2.4"/></svg></div>
+          <h3>Laços, gravatas e bandanas</h3>
+          <p>Cada pet sai com um acessório que combina com ele, como você vê nas fotos da galeria.</p>
+        </article>
+        <article class="tile t4">
+          <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v6M21 4v6"/><path d="m16 17 1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.6-3 1.6.6-3.2-2.4-2.3 3.3-.5z"/></svg></div>
+          <h3>Pacote Mensal</h3>
+          <p>Banhos programados e mais benefícios para quem volta todo mês. Pergunte as condições pelo WhatsApp.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="galeria">
+    <div class="wrap">
+      <div class="gal-top">
+        <div class="head">
+          <span class="eyebrow">Galeria</span>
+          <h2>Pets que já passaram pela galáxia</h2>
+        </div>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="Fotos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button type="button" id="next" aria-label="Próximas fotos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="reel" id="reel" tabindex="0" role="group" aria-label="Fotos dos pets atendidos">
+        <figure><img src="img/dog1.jpg" alt="Shih tzu bege com laços azuis na cabeça e gravata azul" loading="lazy"></figure>
+        <figure><img src="img/dog6.jpg" alt="Pug com bandana verde de monstrinho no cenário de Halloween" loading="lazy"><span class="tag">Casa Mau AssombrAUda</span></figure>
+        <figure><img src="img/dog3.jpg" alt="Yorkshire de pelo longo e escovado com laço roxo" loading="lazy"></figure>
+        <figure><img src="img/dog7.jpg" alt="Golden retriever com gravata preta no cenário de Halloween" loading="lazy"><span class="tag">Casa Mau AssombrAUda</span></figure>
+        <figure><img src="img/dog5.jpg" alt="Yorkshire com laço azul sobre fundo de poeira de estrelas douradas" loading="lazy"></figure>
+        <figure><img src="img/dog2.jpg" alt="Cachorro preto sorrindo com gravata borboleta amarela" loading="lazy"></figure>
+        <figure><img src="img/dog8.jpg" alt="Cachorro preto fofinho com gravata laranja no cenário de Halloween" loading="lazy"><span class="tag">Casa Mau AssombrAUda</span></figure>
+        <figure><img src="img/dog4.jpg" alt="Shih tzu preto e branco com laços rosa e gravatinha colorida" loading="lazy"></figure>
+        <figure><img src="img/dog9.jpg" alt="Cachorro preto com bandana roxa no cenário de Halloween" loading="lazy"><span class="tag">Casa Mau AssombrAUda</span></figure>
+      </div>
+      <p class="gal-note">Em outubro montamos a Casa Mau AssombrAUda, nossa sessão de fotos de Halloween. Siga <a href="https://www.instagram.com/petsdagalaxia/" target="_blank" rel="noopener">@petsdagalaxia</a> para ver as próximas.</p>
+    </div>
+  </section>
+
+  <section class="reviews" id="avaliacoes">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Avaliações</span>
+        <h2>Quem confia, volta</h2>
+      </div>
+      <div class="rev-grid">
+        <div class="score">
+          <strong>5,0</strong>
+          <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
+          <span>11 avaliações no Google</span>
+        </div>
+        <div class="quotes">
+          <blockquote class="big">
+            <p>“Renata e Gustavo são uns queridos. Cuidam muito bem dos pets, com muito carinho e delicadeza. Os cachorros saem muito cheirosos.”</p>
+            <footer><b>Gabriella</b> · avaliação no Google</footer>
+          </blockquote>
+          <blockquote>
+            <p>“Como diz o nome das Galáxias. Atendimento de milhões.”</p>
+            <footer><b>Adriana Carla Rech</b> · Local Guide</footer>
+          </blockquote>
+          <blockquote>
+            <p>“O casal que trabalha aí é super gente boa, são muito caprichosos e atenciosos com nossos amiguinhos. Recomendo!”</p>
+            <footer><b>Maurício Avrella</b> · Local Guide</footer>
+          </blockquote>
+          <blockquote>
+            <p>“Ótimo atendimento.”</p>
+            <footer><b>Giolvane de Almeida</b> · Local Guide</footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visite">
+    <div class="wrap">
+      <div class="visit-grid">
+        <div class="pitch">
+          <span class="eyebrow">Visite</span>
+          <h2>Reserve o horário do seu astro</h2>
+          <p>Chame no WhatsApp para agendar banho, tosa ou saber mais sobre o Pacote Mensal. Em dezembro os horários acabam rápido.</p>
+          <a class="btn btn-pri" href="https://wa.me/5554996188069?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20o%20meu%20pet." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+        </div>
+        <div class="card">
+          <dl>
+            <div>
+              <dt>Endereço</dt>
+              <dd>R. Augusto dos Anjos, 1409<br>Presidente Vargas, Caxias do Sul, RS<br>CEP 95054-090</dd>
+            </div>
+            <div>
+              <dt>Horário</dt>
+              <dd>Fecha às 18:00. Confirme o dia e o horário pelo WhatsApp.</dd>
+            </div>
+            <div>
+              <dt>WhatsApp e telefone</dt>
+              <dd class="copy-row"><span id="phone">(54) 99618-8069</span><button type="button" id="copy">Copiar</button></dd>
+            </div>
+            <div>
+              <dt>Instagram</dt>
+              <dd><a href="https://www.instagram.com/petsdagalaxia/" target="_blank" rel="noopener">@petsdagalaxia</a></dd>
+            </div>
+          </dl>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Pets+Da+Gal%C3%A1xia+Caxias+do+Sul" target="_blank" rel="noopener">Ver no Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© 2026 Pets da Galáxia · Estética animal</span>
+    <span>Presidente Vargas, Caxias do Sul · RS</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* gallery arrows and keyboard */
+  var reel = document.getElementById('reel');
+  function slide(dir) { reel.scrollBy({ left: dir * Math.min(reel.clientWidth * 0.8, 520), behavior: 'smooth' }); }
+  document.getElementById('prev').addEventListener('click', function () { slide(-1); });
+  document.getElementById('next').addEventListener('click', function () { slide(1); });
+  reel.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); }
+  });
+
+  /* copy phone */
+  var copyBtn = document.getElementById('copy'), phone = document.getElementById('phone');
+  copyBtn.addEventListener('click', function () {
+    function fallback() {
+      try { var r = document.createRange(); r.selectNodeContents(phone); var s = getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {}
+      copyBtn.textContent = 'Selecionado';
+    }
+    try {
+      navigator.clipboard.writeText('(54) 99618-8069').then(function () { copyBtn.textContent = 'Copiado'; }, fallback);
+    } catch (e) { fallback(); }
+    setTimeout(function () { copyBtn.textContent = 'Copiar'; }, 2000);
+  });
+
+  /* ---------- hero story: 15 s loop on canvas ---------- */
+  var hero = document.getElementById('hero'), cv = document.getElementById('sky'), ctx = cv.getContext('2d');
+  var stageEl = document.getElementById('stage'), capEl = document.getElementById('caption');
+  var bar = document.getElementById('bar'), btn = document.getElementById('playbtn');
+  var LOOP = 15, TAU = Math.PI * 2;
+  var W = 1, H = 1, dpr = 1, st = { x: 0, y: 0, w: 1, h: 1, u: 1 }, nebula = null, stars = [], parts = [];
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var playing = true, visible = true, dirty = true, clock = 0, last = 0, lastIdx = -1;
+  var CAPS = [
+    [0, 'Hora de decolar: o pequeno astronauta saiu em missão.'],
+    [4.5, 'No caminho, um osso gigante cruzou a órbita.'],
+    [8, 'As estrelas se juntaram e desenharam uma patinha.'],
+    [12, 'Missão cumprida: pet cheiroso, feliz e pronto pra voltar.']
+  ];
+
+  function rng(seed) { var s = seed; return function () { s = s * 16807 % 2147483647; return s / 2147483647; }; }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function c01(v) { return clamp(v, 0, 1); }
+  function easeIO(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
+  function bump(t, a, b, c, d) { return easeIO(c01((t - a) / (b - a))) * (1 - easeIO(c01((t - c) / (d - c)))); }
+  function P(fx, fy) { return [st.x + fx * st.w, st.y + fy * st.h]; }
+
+  function resize() {
+    var hr = hero.getBoundingClientRect();
+    W = Math.max(1, hr.width); H = Math.max(1, hr.height);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    var sr = stageEl.getBoundingClientRect();
+    st.x = sr.left - hr.left; st.y = sr.top - hr.top;
+    st.w = Math.max(1, sr.width); st.h = Math.max(1, sr.height); st.u = Math.min(st.w, st.h);
+
+    nebula = document.createElement('canvas');
+    nebula.width = Math.max(2, Math.round(W / 2)); nebula.height = Math.max(2, Math.round(H / 2));
+    var n = nebula.getContext('2d'), w = nebula.width, h = nebula.height, m = Math.max(w, h);
+    var g = n.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#07061a'); g.addColorStop(.55, '#120b3a'); g.addColorStop(1, '#0a0724');
+    n.fillStyle = g; n.fillRect(0, 0, w, h);
+    [[.78, .35, .55, 'rgba(138,92,255,.42)'], [.92, .88, .45, 'rgba(255,79,182,.28)'],
+     [.30, .12, .42, 'rgba(60,100,255,.24)'], [.12, .92, .40, 'rgba(138,92,255,.2)']].forEach(function (b) {
+      var rg = n.createRadialGradient(b[0] * w, b[1] * h, 0, b[0] * w, b[1] * h, b[2] * m);
+      rg.addColorStop(0, b[3]); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      n.fillStyle = rg; n.fillRect(0, 0, w, h);
+    });
+
+    var r = rng(7), cnt = clamp(Math.round(W * H / 6500), 70, 230);
+    stars = [];
+    for (var i = 0; i < cnt; i++) {
+      var q = r();
+      stars.push({ x: r() * W, y: r() * H, l: (r() * 3) | 0, s: .6 + r() * 1.5, k: 3 + ((r() * 7) | 0), ph: r() * TAU,
+        c: q < .15 ? '#ffe9a8' : q < .3 ? '#ff9bd8' : '#ffffff' });
+    }
+    dirty = true;
+  }
+
+  function star4(x, y, r, rot, col, a) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.globalAlpha = a; ctx.fillStyle = col; ctx.beginPath();
+    for (var i = 0; i < 8; i++) { var rr_ = i % 2 ? r * .28 : r, an = i * Math.PI / 4; ctx.lineTo(Math.cos(an) * rr_, Math.sin(an) * rr_); }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+  function rr(x, y, w, h, r) {
+    ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  function limb(x1, y1, x2, y2, w, col) {
+    ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  }
+  function addP(x, y, vx, vy, life, size, col, kind) { if (parts.length < 260) parts.push({ x: x, y: y, vx: vx, vy: vy, life: life, max: life, size: size, col: col, kind: kind }); }
+
+  function shoot(t, t0) {
+    var p = (t - t0) / .7; if (p < 0 || p > 1) return;
+    var x = W * .95 - p * W * .45, y = H * .06 + p * H * .25;
+    var g = ctx.createLinearGradient(x, y, x + 78, y - 43);
+    g.addColorStop(0, 'rgba(255,255,255,' + (1 - p) + ')'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + 78, y - 43); ctx.stroke();
+  }
+
+  function planet(t) {
+    var p = P(.2, .8), r = st.u * .12, cy = p[1] + Math.sin(t * TAU / 7.5) * 3;
+    ctx.save(); ctx.translate(p[0], cy);
+    var gl = ctx.createRadialGradient(0, 0, r * .8, 0, 0, r * 3);
+    gl.addColorStop(0, 'rgba(255,79,182,.25)'); gl.addColorStop(1, 'rgba(255,79,182,0)');
+    ctx.fillStyle = gl; ctx.fillRect(-r * 3, -r * 3, r * 6, r * 6);
+    ctx.rotate(-.35);
+    ctx.strokeStyle = 'rgba(255,200,240,.5)'; ctx.lineWidth = r * .16;
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.85, r * .5, 0, Math.PI, TAU); ctx.stroke();
+    var bg = ctx.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r);
+    bg.addColorStop(0, '#ffa0e0'); bg.addColorStop(.45, '#9a5cff'); bg.addColorStop(1, '#2a1470');
+    ctx.fillStyle = bg; ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(0, 0, r, 0, TAU); ctx.clip();
+    ctx.fillStyle = 'rgba(255,255,255,.13)';
+    [-.45, .02, .42].forEach(function (k) { ctx.fillRect(-r, k * r, 2 * r, r * .14); });
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(255,200,240,.7)'; ctx.lineWidth = r * .16;
+    ctx.beginPath(); ctx.ellipse(0, 0, r * 1.85, r * .5, 0, 0, Math.PI); ctx.stroke();
+    var a = t * TAU / LOOP * 2;
+    ctx.fillStyle = '#ffe9a8'; ctx.beginPath(); ctx.arc(Math.cos(a) * r * 2.5, Math.sin(a) * r * .75, r * .18, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  var PADS = [
+    { cx: -.62, cy: -.12, rx: .14, ry: .20, rot: -.35, a: 8.0, b: 8.8 },
+    { cx: -.22, cy: -.50, rx: .15, ry: .21, rot: -.10, a: 8.7, b: 9.5 },
+    { cx: .22, cy: -.50, rx: .15, ry: .21, rot: .10, a: 9.4, b: 10.2 },
+    { cx: .62, cy: -.12, rx: .14, ry: .20, rot: .35, a: 10.1, b: 10.9 },
+    { cx: 0, cy: .28, rx: .34, ry: .26, rot: 0, a: 10.6, b: 11.8 }
+  ];
+  function paw(t) {
+    if (t < 8) return;
+    var c = P(.5, .47), S = st.u * .52;
+    var glow = easeIO(c01((t - 11.2) / 1.4)) * (1 - easeIO(c01((t - 14.2) / .6)));
+    if (glow > 0) {
+      var g = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], S * 1.1);
+      g.addColorStop(0, 'rgba(255,79,182,' + (.3 * glow) + ')'); g.addColorStop(1, 'rgba(255,79,182,0)');
+      ctx.fillStyle = g; ctx.fillRect(c[0] - S * 1.2, c[1] - S * 1.2, S * 2.4, S * 2.4);
+    }
+    PADS.forEach(function (pd) {
+      var q = c01((t - pd.a) / (pd.b - pd.a)); if (q <= 0) return;
+      var n = 8, pts = [], cr = Math.cos(pd.rot), sr = Math.sin(pd.rot);
+      for (var i = 0; i < n; i++) {
+        var an = i / n * TAU, lx = Math.cos(an) * pd.rx, ly = Math.sin(an) * pd.ry;
+        pts.push([c[0] + (pd.cx + lx * cr - ly * sr) * S, c[1] + (pd.cy + lx * sr + ly * cr) * S]);
+      }
+      if (glow > 0) {
+        ctx.beginPath(); pts.forEach(function (p) { ctx.lineTo(p[0], p[1]); }); ctx.closePath();
+        ctx.fillStyle = 'rgba(255,79,182,' + (.3 * glow) + ')'; ctx.fill();
+      }
+      var segs = q * n;
+      ctx.strokeStyle = 'rgba(205,185,255,.75)'; ctx.lineWidth = 1.5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+      for (var k = 0; k < n; k++) {
+        var nx = pts[(k + 1) % n];
+        if (segs >= k + 1) ctx.lineTo(nx[0], nx[1]);
+        else if (segs > k) { var f = segs - k; ctx.lineTo(pts[k][0] + (nx[0] - pts[k][0]) * f, pts[k][1] + (nx[1] - pts[k][1]) * f); break; }
+        else break;
+      }
+      ctx.stroke();
+      for (var j = 0; j < n; j++) if (j <= segs) star4(pts[j][0], pts[j][1], 5 + (j % 2) * 2.5, t * .4 + j, '#ffe9a8', .55 + .4 * Math.sin(t * 5 + j * 1.7) * Math.sin(t * 5 + j * 1.7));
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function bone(x, y, len, rot) {
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    var h = len * .2, r = len * .12;
+    ctx.fillStyle = '#fff3df'; ctx.strokeStyle = '#e2cba3'; ctx.lineWidth = 2;
+    [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(function (k) {
+      ctx.beginPath(); ctx.arc(k[0] * len / 2, k[1] * h * .42, r, 0, TAU); ctx.fill(); ctx.stroke();
+    });
+    ctx.fillRect(-len / 2, -h / 2, len, h);
+    ctx.fillStyle = '#ffffff'; ctx.globalAlpha = .55; ctx.fillRect(-len / 2 + r, -h / 2 + 2, len - 2 * r, 3); ctx.globalAlpha = 1;
+    ctx.restore();
+  }
+
+  function dog(x, y, s, rot, t, o) {
+    var SUIT = '#f4efff', EDGE = '#c9b9f5', TAN = '#e8a04c', VIO = '#6a43e8';
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s);
+    if (o.thrust > .05) {
+      var fl = (18 + Math.random() * 10) * o.thrust;
+      ctx.fillStyle = 'rgba(127,220,255,.9)'; ctx.beginPath(); ctx.moveTo(-58, 34); ctx.lineTo(-47 - fl, 42); ctx.lineTo(-58, 50); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = 'rgba(255,233,168,.95)'; ctx.beginPath(); ctx.moveTo(-58, 38); ctx.lineTo(-52 - fl * .55, 42); ctx.lineTo(-58, 46); ctx.closePath(); ctx.fill();
+    }
+    var wag = Math.sin(t * TAU * 1.2) * 8;
+    ctx.strokeStyle = TAN; ctx.lineWidth = 15; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(-26, 46); ctx.bezierCurveTo(-66, 52, -78 + wag, 10, -58 + wag, -14); ctx.stroke();
+    ctx.fillStyle = '#fff2de'; ctx.beginPath(); ctx.arc(-58 + wag, -14, 8, 0, TAU); ctx.fill();
+    rr(-64, -26, 34, 64, 10); ctx.fillStyle = '#7a52ff'; ctx.fill(); ctx.strokeStyle = '#4c2fb8'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#ff4fb6'; ctx.fillRect(-58, -16, 22, 5);
+    var sw = Math.sin(t * TAU * .8) * 5;
+    limb(-16, 52, -22 + sw, 92, 24, SUIT); ctx.fillStyle = VIO; ctx.beginPath(); ctx.arc(-22 + sw, 96, 13, 0, TAU); ctx.fill();
+    limb(16, 52, 24 - sw, 92, 24, SUIT); ctx.fillStyle = VIO; ctx.beginPath(); ctx.arc(24 - sw, 96, 13, 0, TAU); ctx.fill();
+    ctx.fillStyle = SUIT; ctx.strokeStyle = EDGE; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(0, 8, 38, 50, 0, 0, TAU); ctx.fill(); ctx.stroke();
+    rr(-15, 8, 30, 20, 5); ctx.fillStyle = '#5b3fd6'; ctx.fill();
+    [['#ff4fb6', -8], ['#ffe9a8', 0], ['#7fdcff', 8]].forEach(function (d) { ctx.fillStyle = d[0]; ctx.beginPath(); ctx.arc(d[1], 18, 3, 0, TAU); ctx.fill(); });
+    [[-32, o.armL], [32, o.armR]].forEach(function (a) {
+      var sx = a[0], sy = -8, ex = sx + 44 * Math.sin(a[1]), ey = sy + 44 * Math.cos(a[1]);
+      limb(sx, sy, ex, ey, 20, SUIT); ctx.fillStyle = VIO; ctx.beginPath(); ctx.arc(ex, ey, 11, 0, TAU); ctx.fill();
+    });
+    ctx.fillStyle = '#ff58b4'; ctx.beginPath(); ctx.moveTo(-32, -26); ctx.lineTo(32, -26); ctx.lineTo(0, 18); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.6)';
+    [[-14, -16], [8, -16], [-2, -2]].forEach(function (d) { ctx.beginPath(); ctx.arc(d[0], d[1], 2.5, 0, TAU); ctx.fill(); });
+    ctx.fillStyle = '#ff2f9f'; ctx.beginPath(); ctx.arc(0, -28, 6, 0, TAU); ctx.fill();
+
+    ctx.save(); ctx.translate(0, -74);
+    [1, -1].forEach(function (sd) {
+      ctx.save(); ctx.scale(sd, 1);
+      ctx.fillStyle = TAN; ctx.beginPath(); ctx.moveTo(-42, -8); ctx.lineTo(-32, -46); ctx.lineTo(-8, -28); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#ff9fc9'; ctx.beginPath(); ctx.moveTo(-36, -12); ctx.lineTo(-31, -36); ctx.lineTo(-16, -26); ctx.closePath(); ctx.fill();
+      ctx.restore();
+    });
+    ctx.fillStyle = TAN; ctx.beginPath(); ctx.ellipse(0, 0, 41, 37, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#fff2de';
+    ctx.beginPath(); ctx.ellipse(-21, 10, 21, 17, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(21, 10, 21, 17, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 14, 17, 13, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-15, -14, 5.5, 3.2, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(15, -14, 5.5, 3.2, 0, 0, TAU); ctx.fill();
+    var blink = (t % 3) > 2.85, ey = blink ? .8 : 6.6;
+    ctx.fillStyle = '#2b1b3a';
+    [-15, 15].forEach(function (ex) {
+      ctx.beginPath(); ctx.ellipse(ex + o.lx * .8, -3 + o.ly * .8, 5.2, ey, 0, 0, TAU); ctx.fill();
+      if (!blink) { ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(ex + o.lx * .8 + 1.8, -5.2 + o.ly * .8, 1.9, 0, TAU); ctx.fill(); ctx.fillStyle = '#2b1b3a'; }
+    });
+    ctx.fillStyle = 'rgba(255,100,160,.45)';
+    ctx.beginPath(); ctx.ellipse(-28, 8, 6, 3.6, 0, 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(28, 8, 6, 3.6, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#1f1230'; ctx.beginPath(); ctx.ellipse(0, 6, 6.5, 4.6, 0, 0, TAU); ctx.fill();
+    if (o.tongue) { ctx.fillStyle = '#ff6fae'; ctx.beginPath(); ctx.ellipse(0, 23, 5.5, 7, 0, 0, TAU); ctx.fill(); }
+    ctx.strokeStyle = '#1f1230'; ctx.lineWidth = 2.2; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, 10); ctx.lineTo(0, 15); ctx.moveTo(-11, 14); ctx.quadraticCurveTo(-5, 21, 0, 15); ctx.quadraticCurveTo(5, 21, 11, 14); ctx.stroke();
+    ctx.restore();
+
+    rr(-46, -22, 92, 15, 7); ctx.fillStyle = '#d8cdf8'; ctx.fill(); ctx.strokeStyle = EDGE; ctx.lineWidth = 2; ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, -74, 58, 0, TAU); ctx.fillStyle = 'rgba(170,215,255,.14)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(244,239,255,.95)'; ctx.lineWidth = 5; ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(0, -74, 47, 3.55, 4.35); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.beginPath(); ctx.arc(-30, -102, 3, 0, TAU); ctx.fill();
+    ctx.restore();
+  }
+
+  function frame(t, dt) {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalAlpha = 1;
+    var ph = t / LOOP * TAU;
+    ctx.drawImage(nebula, -14 + Math.sin(ph) * 10, -14, W + 28, H + 28);
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i], amp = 2 + s.l * 3;
+      var x = s.x + Math.sin(ph + s.ph) * amp, y = s.y + Math.cos(ph + s.ph) * amp * .5;
+      var a = (.45 + .55 * (.5 + .5 * Math.sin(ph * s.k + s.ph))) * (.5 + s.l * .25);
+      if (s.s > 1.9) { star4(x, y, s.s * 3.2, 0, s.c, a); }
+      else { ctx.globalAlpha = a; ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(x, y, s.s * (.7 + s.l * .35), 0, TAU); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+    shoot(t, 1.8); shoot(t, 10.9);
+    planet(t);
+    paw(t);
+
+    var k = st.u / 330, dp, ds, rot, thrust;
+    if (t < 4.5) {
+      var q = c01(t / 4.5), e = easeOut(q), o1 = 1 - e;
+      var s0 = P(.24, .74), c0 = P(.30, .18), e0 = P(.55, .52);
+      dp = [o1 * o1 * s0[0] + 2 * o1 * e * c0[0] + e * e * e0[0], o1 * o1 * s0[1] + 2 * o1 * e * c0[1] + e * e * e0[1]];
+      ds = .35 + .65 * e; rot = .9 * (1 - e); thrust = 1 - q * .6;
+    } else {
+      var b0 = P(.55, .52);
+      dp = [b0[0] + Math.sin(t * TAU / 3) * st.u * .012, b0[1] + Math.sin(t * TAU / 1.5) * st.u * .012];
+      ds = 1; rot = Math.sin(t * TAU / 3) * .05; thrust = .25;
+    }
+    rot += TAU * easeIO(c01((t - 12.3) / 1.8));
+
+    var bonePos = null;
+    if (t >= 4.5 && t < 8) {
+      var bq = (t - 4.5) / 3.5, bp = P(1.25 - 1.5 * bq, .16 + .1 * bq);
+      bonePos = { x: bp[0], y: bp[1], rot: bq * 5 - 1 };
+    }
+    var look = bump(t, 4.8, 5.4, 7.4, 8.2), lx = 0, ly = 0;
+    if (bonePos) { var vx = bonePos.x - dp[0], vy = bonePos.y - dp[1], nn = Math.sqrt(vx * vx + vy * vy) || 1; lx = vx / nn * 3.2 * look; ly = vy / nn * 3.2 * look; }
+    var wv = bump(t, 4.8, 5.6, 7.6, 8.4), hp = bump(t, 11.8, 12.4, 14.1, 14.7);
+    var armL = -.5 + .15 * Math.sin(t * TAU / 3 + 1), armR = .5 + .15 * Math.sin(t * TAU / 3);
+    armR = armR + (2.6 - armR) * wv + .3 * wv * Math.sin(t * TAU * 1.5);
+    armL = armL + (-2.5 - armL) * hp; armR = armR + (2.5 - armR) * hp;
+    var o = { thrust: thrust, lx: lx, ly: ly, armL: armL, armR: armR, tongue: t > 8 };
+
+    var sc = k * ds;
+    if (thrust > .05 && dt > 0) {
+      var ca = Math.cos(rot), sa = Math.sin(rot), jx = -52 * sc, jy = 42 * sc;
+      for (var n2 = 0; n2 < 2; n2++) addP(dp[0] + jx * ca - jy * sa, dp[1] + jx * sa + jy * ca, -40 - Math.random() * 60, (Math.random() - .5) * 40, .7, 2 + Math.random() * 2.5, Math.random() < .5 ? '#7fdcff' : '#ff9bd8', 0);
+    }
+    if (bonePos && dt > 0) addP(bonePos.x + (Math.random() - .5) * 20, bonePos.y + (Math.random() - .5) * 20, 30 + Math.random() * 30, (Math.random() - .5) * 30, .9, 4 + Math.random() * 4, Math.random() < .5 ? '#ffe9a8' : '#ff4fb6', 1);
+    if (t > 12.3 && t < 14.5 && dt > 0 && Math.random() < .55) {
+      var an = Math.random() * TAU, rad = st.u * (.25 + Math.random() * .2);
+      addP(dp[0] + Math.cos(an) * rad, dp[1] + Math.sin(an) * rad, 0, -12, 1.1, 4 + Math.random() * 5, Math.random() < .5 ? '#ffe9a8' : '#ffffff', 1);
+    }
+    dog(dp[0], dp[1], sc, rot, t, o);
+    if (bonePos) bone(bonePos.x, bonePos.y, st.u * .42, bonePos.rot);
+
+    for (var p = parts.length - 1; p >= 0; p--) {
+      var pt = parts[p]; pt.life -= dt; if (pt.life <= 0) { parts.splice(p, 1); continue; }
+      pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+      var al = pt.life / pt.max;
+      if (pt.kind === 1) star4(pt.x, pt.y, pt.size * (.5 + al), pt.life * 4, pt.col, al);
+      else { ctx.globalAlpha = al * .85; ctx.fillStyle = pt.col; ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size * al + .4, 0, TAU); ctx.fill(); }
+    }
+    ctx.globalAlpha = 1;
+    var f = t < .5 ? t / .5 : t > 14.5 ? (LOOP - t) / .5 : 1;
+    if (f < 1) { ctx.globalAlpha = 1 - f; ctx.fillStyle = '#07061a'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; }
+  }
+
+  function render(dt) {
+    if (!nebula) return;
+    frame(clock, dt);
+    var idx = 0;
+    for (var i = 0; i < CAPS.length; i++) if (clock >= CAPS[i][0]) idx = i;
+    if (idx !== lastIdx) {
+      lastIdx = idx; capEl.classList.remove('in'); void capEl.offsetWidth;
+      capEl.textContent = CAPS[idx][1]; capEl.classList.add('in');
+    }
+    bar.style.transform = 'scaleX(' + (clock / LOOP).toFixed(4) + ')';
+  }
+
+  function tick(now) {
+    var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    if (playing && visible) {
+      clock += dt;
+      if (clock >= LOOP) { clock -= LOOP; parts.length = 0; }
+      render(dt);
+    } else if (dirty) { render(0); }
+    dirty = false;
+    requestAnimationFrame(tick);
+  }
+
+  btn.addEventListener('click', function () {
+    playing = !playing; dirty = true;
+    btn.setAttribute('data-state', playing ? 'playing' : 'paused');
+    btn.setAttribute('aria-label', playing ? 'Pausar animação' : 'Reproduzir animação');
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible) dirty = true; }, { threshold: 0 }).observe(hero);
+  }
+  if ('ResizeObserver' in window) { new ResizeObserver(resize).observe(hero); } else { addEventListener('resize', resize); }
+  resize();
+  requestAnimationFrame(tick);
+})();
+</script>
