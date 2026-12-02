@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pets da Galáxia | Banho e tosa em Caxias do Sul</title>
-<meta name="description" content="Estética animal em Presidente Vargas, Caxias do Sul. Banho, tosa e Pacote Mensal. Aqui seu pet é o nosso astro. Agende pelo WhatsApp.">
+<meta name="description" content="Estética animal em Presidente Vargas, Caxias do Sul. Banho, tosa e Clubinho mensal ou quinzenal. Aqui seu pet é o nosso astro. Agende pelo WhatsApp.">
 <meta name="theme-color" content="#07061a">
 <!-- DEMONSTRACAO: remova a linha abaixo quando o site for publicado no dominio oficial do cliente -->
 <meta name="robots" content="noindex, nofollow">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Pets da Galáxia">
 <meta property="og:title" content="Pets da Galáxia | Banho e tosa em Caxias do Sul">
-<meta property="og:description" content="Estética animal em Presidente Vargas, Caxias do Sul. Banho, tosa e Pacote Mensal. Aqui seu pet é o nosso astro. Agende pelo WhatsApp.">
+<meta property="og:description" content="Estética animal em Presidente Vargas, Caxias do Sul. Banho, tosa e Clubinho mensal ou quinzenal. Aqui seu pet é o nosso astro. Agende pelo WhatsApp.">
 <meta property="og:url" content="https://petsdagalaxia.siteavenda.com.br/">
 <meta property="og:image" content="https://petsdagalaxia.siteavenda.com.br/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
   "@context": "https://schema.org",
   "@type": "PetStore",
   "name": "Pets da Galáxia",
-  "description": "Estética animal: banho, tosa e Pacote Mensal.",
+  "description": "Estética animal: banho, tosa e Clubinho mensal e quinzenal.",
   "url": "https://petsdagalaxia.siteavenda.com.br/",
   "image": "https://petsdagalaxia.siteavenda.com.br/img/og.jpg",
   "telephone": "+55 54 99618-8069",
@@ -246,7 +246,49 @@
   footer.site { border-top: 1px solid var(--line); padding-block: 1.6rem calc(1.6rem + env(safe-area-inset-bottom, 0px)); color: var(--text-dim); font-size: .92rem; background: var(--space-2); }
   footer.site .wrap { display: flex; justify-content: space-between; gap: .6rem 1.5rem; flex-wrap: wrap; }
 
+
+
+  /* fotos */
+  .shot { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 16px; border: 1px solid var(--line); background: var(--space-2); }
+  .score .shot { margin-top: .9rem; }
+  .polas { display: flex; gap: .8rem; margin-top: .6rem; width: 100%; max-width: 30rem; }
+  .pola { flex: 1 1 0; min-width: 0; margin: 0; padding: 6px 6px 20px; background: #f6f1ff; border-radius: 8px; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); transform: rotate(-3deg); }
+  .pola:nth-child(2) { transform: rotate(2deg) translateY(10px); }
+  .pola:nth-child(3) { transform: rotate(-2deg); }
+  .pola img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 25%; display: block; border-radius: 4px; }
+
+  /* clubinho */
+  .club { background: radial-gradient(70% 90% at 85% 0%, rgba(138, 92, 255, .25), rgba(138, 92, 255, 0) 70%), var(--space-1); }
+  .plans { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.1rem; align-items: stretch; }
+  .plan { display: flex; flex-direction: column; gap: 1.1rem; padding: 1.8rem; border-radius: 26px; background: rgba(255, 255, 255, .045); border: 1px solid var(--line); min-width: 0; }
+  .plan-main { background: linear-gradient(160deg, rgba(138, 92, 255, .38), rgba(255, 79, 182, .18)); border-color: rgba(168, 130, 255, .55); }
+  .plan-tag { align-self: flex-start; font-family: var(--f-display); font-weight: 600; font-size: .95rem; padding: .3rem .85rem; border-radius: 999px; background: var(--magenta); color: #1d0630; }
+  .plan-tag.alt { background: rgba(127, 220, 255, .18); color: var(--ice); }
+  .plan-sub { color: var(--text-dim); }
+  .inc { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; font-size: 1.08rem; }
+  .inc li { position: relative; padding-left: 1.6rem; }
+  .inc li::before { content: ""; position: absolute; left: 0; top: .55em; width: .7rem; height: .7rem; border-radius: 50%; background: var(--star); box-shadow: 0 0 10px rgba(255, 233, 168, .6); }
+  .inc b { font-family: var(--f-display); font-weight: 600; font-size: 1.3rem; }
+  .price { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; margin-top: auto; }
+  .price small { font-size: .95rem; color: var(--text-dim); font-weight: 700; }
+  .price strong { font-family: var(--f-display); font-size: 3.6rem; line-height: 1; font-weight: 700; }
+  .price span { flex-basis: 100%; color: var(--text-dim); font-size: .95rem; }
+  .plan .btn { align-self: flex-start; }
+  .price-note { margin-top: 1rem; color: var(--text-dim); font-size: .95rem; }
+  .club-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin-top: 2rem; }
+  .info { padding: 1.6rem; border-radius: 22px; background: rgba(255, 255, 255, .04); border: 1px solid var(--line); min-width: 0; }
+  .info h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+  .info ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+  .checks li { position: relative; padding-left: 1.9rem; }
+  .checks li::before { content: "\2713"; position: absolute; left: 0; top: .15em; width: 1.3rem; height: 1.3rem; border-radius: 50%; background: rgba(127, 220, 255, .18); color: var(--ice); font-weight: 800; font-size: .8rem; display: grid; place-items: center; line-height: 1; }
+  .rules li { position: relative; padding-left: 1.3rem; color: #dcd3f7; }
+  .rules li::before { content: ""; position: absolute; left: 0; top: .62em; width: .45rem; height: .45rem; border-radius: 50%; background: var(--magenta); }
+  .rules b { color: var(--text); }
+  .tile .more { margin-top: auto; font-weight: 800; color: #fff; text-decoration: none; border-bottom: 2px solid var(--magenta); align-self: flex-start; }
+  .tile .more:hover { border-color: var(--star); }
+
   @media (max-width: 860px) {
+    .plans, .club-info { grid-template-columns: minmax(0, 1fr); }
     .nav { display: none; }
     .top .btn { margin-left: auto; }
     .hero-grid { grid-template-columns: minmax(0, 1fr); padding-block: 2.5rem 2rem; }
@@ -279,6 +321,7 @@
     </a>
     <nav class="nav" aria-label="Seções">
       <a href="#servicos">Serviços</a>
+      <a href="#clubinho">Clubinho</a>
       <a href="#galeria">Galeria</a>
       <a href="#avaliacoes">Avaliações</a>
       <a href="#visite">Visite</a>
@@ -295,14 +338,14 @@
         <div class="hero-copy">
           <span class="eyebrow">Estética animal · Presidente Vargas, Caxias do Sul</span>
           <h1>Aqui seu pet é o nosso <em>astro.</em></h1>
-          <p>Banho e tosa com carinho, capricho e muito cheirinho. Peça o Pacote Mensal e tenha mais benefícios.</p>
+          <p>Banho e tosa com carinho, capricho e muito cheirinho. Entre para o Clubinho e tenha prioridade na agenda e mais benefícios.</p>
           <div class="cta-row">
             <a class="btn btn-pri" href="https://wa.me/5554996188069?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20o%20meu%20pet." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
             <a class="btn btn-ghost" href="#galeria">Ver os pets</a>
           </div>
           <ul class="chips">
             <li><b>★ 5,0</b> no Google · 11 avaliações</li>
-            <li>Banho · Tosa · Pacote Mensal</li>
+            <li>Banho · Tosa · Clubinho</li>
           </ul>
         </div>
         <div id="stage">
@@ -344,25 +387,86 @@
       </div>
       <div class="tiles">
         <article class="tile t1">
+          <img class="shot" src="img/lilica.jpg" alt="Poodle branca com gravata borboleta verde-água e adorno de panda na cabeça" style="object-position:50% 30%" loading="lazy" width="400" height="300">
           <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 17h22v2a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8z"/><path d="M9 17v-4a3 3 0 0 1 6 0"/><circle cx="21" cy="10" r="2"/><circle cx="25" cy="6" r="1.2"/></svg></div>
           <h3>Banho</h3>
           <p>Banho com carinho e capricho. Os cachorros saem cheirosos, como contam nossos clientes.</p>
         </article>
         <article class="tile t2">
+          <img class="shot" src="img/dog10.jpg" alt="Shih tzu escuro com gravata verde-limão e laço verde na cabeça depois da tosa" style="object-position:50% 15%" loading="lazy" width="400" height="300">
           <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="9" r="4"/><circle cx="8" cy="23" r="4"/><path d="M11.5 11 27 24M11.5 21 27 8"/></svg></div>
           <h3>Tosa</h3>
           <p>Tosa no estilo do seu pet, feita com delicadeza. Em dezembro, as tosas vão até o dia 21.</p>
         </article>
         <article class="tile t3">
+          <img class="shot" src="img/kelin.jpg" alt="Shih tzu preto e branco com laços roxos na cabeça e gravata combinando" style="object-position:50% 30%" loading="lazy" width="400" height="300">
           <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 15 6 9v12zM16 15l10-6v12z"/><circle cx="16" cy="15" r="2.4"/></svg></div>
           <h3>Laços, gravatas e bandanas</h3>
           <p>Cada pet sai com um acessório que combina com ele, como você vê nas fotos da galeria.</p>
         </article>
         <article class="tile t4">
+          <img class="shot" src="img/dog2.jpg" alt="Cachorro preto sorrindo com gravata borboleta amarela" style="object-position:50% 10%" loading="lazy" width="400" height="300">
           <div class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="4"/><path d="M5 13h22M11 4v6M21 4v6"/><path d="m16 17 1.5 3 3.3.5-2.4 2.3.6 3.2-3-1.6-3 1.6.6-3.2-2.4-2.3 3.3-.5z"/></svg></div>
-          <h3>Pacote Mensal</h3>
-          <p>Banhos programados e mais benefícios para quem volta todo mês. Pergunte as condições pelo WhatsApp.</p>
+          <h3>Clubinho Mensal</h3>
+          <p>4 banhos e 1 tosa higiênica por mês, com prioridade na agenda. A partir de R$ 250.</p>
+          <a class="more" href="#clubinho">Ver o Clubinho</a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="club" id="clubinho">
+    <div class="wrap">
+      <div class="head">
+        <span class="eyebrow">Clubinho</span>
+        <h2>Faça parte do nosso Clubinho</h2>
+        <p>Banhos programados, dia e horário fixos e prioridade na agenda o ano todo. Escolha entre o plano mensal e o quinzenal.</p>
+      </div>
+      <div class="plans">
+        <article class="plan plan-main">
+          <span class="plan-tag">Clubinho Mensal</span>
+          <ul class="inc">
+            <li><b>4 banhos</b> por mês</li>
+            <li><b>1 tosa higiênica</b></li>
+            <li>Corte de unha e limpeza de ouvidos inclusos em todo banho</li>
+          </ul>
+          <div class="price"><small>a partir de</small><strong>R$ 250</strong><span>para porte pequeno com pelo curto</span></div>
+          <a class="btn btn-pri" href="https://wa.me/5554996188069?text=Ol%C3%A1!%20Quero%20entrar%20no%20Clubinho%20da%20Pets%20da%20Gal%C3%A1xia." target="_blank" rel="noopener">Quero entrar no Clubinho</a>
+        </article>
+        <article class="plan">
+          <span class="plan-tag alt">Pacote Quinzenal</span>
+          <p class="plan-sub">Prefere vir a cada 15 dias? Também temos essa opção.</p>
+          <ul class="inc">
+            <li><b>2 banhos</b></li>
+            <li><b>1 tosa higiênica</b></li>
+            <li>Corte de unhas e limpeza de ouvidos em todos os banhos</li>
+          </ul>
+          <div class="price"><small>a partir de</small><strong>R$ 140</strong></div>
+          <a class="btn btn-ghost" href="https://wa.me/5554996188069?text=Ol%C3%A1!%20Quero%20saber%20do%20Pacote%20Quinzenal%20da%20Pets%20da%20Gal%C3%A1xia." target="_blank" rel="noopener">Pedir o Quinzenal</a>
+        </article>
+      </div>
+      <p class="price-note">Valores a partir de. Consulte o valor para o porte e a pelagem do seu pet.</p>
+      <div class="club-info">
+        <div class="info">
+          <h3>Vantagens do Clubinho</h3>
+          <ul class="checks">
+            <li>Rotina organizada</li>
+            <li>Prioridade na agenda, independente da época do ano</li>
+            <li>A frequência dos banhos ajuda o pet a criar um vínculo de confiança</li>
+            <li>Valores mais acessíveis do que o serviço individual</li>
+            <li>Retoques pontuais no rostinho, se necessário</li>
+          </ul>
+        </div>
+        <div class="info">
+          <h3>Regras do Clubinho</h3>
+          <ul class="rules">
+            <li><b>Pagamento</b> no primeiro banho ou, em alguns casos, até o dia 10.</li>
+            <li><b>Dia e horários fixos.</b></li>
+            <li><b>Faltas</b> devem ser avisadas com 12 horas de antecedência. Sem aviso, o banho é considerado como realizado.</li>
+            <li>A <b>retirada do pet</b> por nós é cobrada à parte.</li>
+            <li>O pacote é <b>intransferível</b> e de uso individual.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -380,11 +484,14 @@
         </div>
       </div>
       <div class="reel" id="reel" tabindex="0" role="group" aria-label="Fotos dos pets atendidos">
+        <figure><img src="img/lilica.jpg" alt="Poodle branca com gravata borboleta verde-água e adorno de panda na cabeça" loading="lazy"><span class="tag">Lilica</span></figure>
         <figure><img src="img/dog1.jpg" alt="Shih tzu bege com laços azuis na cabeça e gravata azul" loading="lazy"></figure>
         <figure><img src="img/dog6.jpg" alt="Pug com bandana verde de monstrinho no cenário de Halloween" loading="lazy"><span class="tag">Casa Mau AssombrAUda</span></figure>
         <figure><img src="img/dog3.jpg" alt="Yorkshire de pelo longo e escovado com laço roxo" loading="lazy"></figure>
         <figure><img src="img/dog7.jpg" alt="Golden retriever com gravata preta no cenário de Halloween" loading="lazy"><span class="tag">Casa Mau AssombrAUda</span></figure>
+        <figure><img src="img/kelin.jpg" alt="Shih tzu preto e branco com laços roxos na cabeça e gravata combinando" loading="lazy"><span class="tag">Kelin</span></figure>
         <figure><img src="img/dog5.jpg" alt="Yorkshire com laço azul sobre fundo de poeira de estrelas douradas" loading="lazy"></figure>
+        <figure><img src="img/dog10.jpg" alt="Shih tzu escuro com gravata verde-limão e laço verde na cabeça" loading="lazy"></figure>
         <figure><img src="img/dog2.jpg" alt="Cachorro preto sorrindo com gravata borboleta amarela" loading="lazy"></figure>
         <figure><img src="img/dog8.jpg" alt="Cachorro preto fofinho com gravata laranja no cenário de Halloween" loading="lazy"><span class="tag">Casa Mau AssombrAUda</span></figure>
         <figure><img src="img/dog4.jpg" alt="Shih tzu preto e branco com laços rosa e gravatinha colorida" loading="lazy"></figure>
@@ -405,6 +512,7 @@
           <strong>5,0</strong>
           <div class="stars" aria-label="5 de 5 estrelas">★★★★★</div>
           <span>11 avaliações no Google</span>
+          <img class="shot" src="img/dog3.jpg" alt="Yorkshire de pelo longo e escovado com laço roxo" style="object-position:50% 30%" loading="lazy" width="400" height="300">
         </div>
         <div class="quotes">
           <blockquote class="big">
@@ -434,8 +542,13 @@
         <div class="pitch">
           <span class="eyebrow">Visite</span>
           <h2>Reserve o horário do seu astro</h2>
-          <p>Chame no WhatsApp para agendar banho, tosa ou saber mais sobre o Pacote Mensal. Em dezembro os horários acabam rápido.</p>
+          <p>Chame no WhatsApp para agendar banho, tosa ou entrar no Clubinho. Em dezembro os horários acabam rápido.</p>
           <a class="btn btn-pri" href="https://wa.me/5554996188069?text=Ol%C3%A1!%20Quero%20agendar%20um%20hor%C3%A1rio%20para%20o%20meu%20pet." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+          <div class="polas" aria-hidden="false">
+            <figure class="pola"><img src="img/dog1.jpg" alt="Shih tzu bege com laços azuis na cabeça e gravata azul" loading="lazy"></figure>
+            <figure class="pola"><img src="img/dog5.jpg" alt="Yorkshire com laço azul sobre fundo de poeira de estrelas douradas" loading="lazy"></figure>
+            <figure class="pola"><img src="img/dog4.jpg" alt="Shih tzu preto e branco com laços rosa e gravatinha colorida" loading="lazy"></figure>
+          </div>
         </div>
         <div class="card">
           <dl>
